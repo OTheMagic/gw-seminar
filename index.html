@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-1xLHwJUfo7cRSTEWsG19bzQnrJxIN7lXpuccjJfqp70='; style-src 'sha256-YZMJvDW0lR48SRomyzJ3zdi+yBHN2THqGKCcX5A+hNI=' 'sha256-fSHIs9F2PFBNAWJ1+ZP0ET4JlO6OydA+qv4n5ztju4I='">
-<title>Gromov–Wasserstein Distance · Yunjie Fan &amp; Yijie Pan</title>
-<meta name="author" content="Yunjie Fan, Yijie Pan">
-<meta name="description" content="A 16-week graduate seminar by Yunjie Fan and Yijie Pan on optimal transport, Gromov–Wasserstein distance, and multivariate conformal prediction.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-0iWsIG3afb29J/q6oPnPZHdrguKw+tMUONoVSmrQcdE='; style-src 'sha256-cF6F/96QTWjoJBoXt4igo68rl+nN/AEt4cF+8ez/6Bk=' 'sha256-fSHIs9F2PFBNAWJ1+ZP0ET4JlO6OydA+qv4n5ztju4I='">
+<title>Gromov–Wasserstein Distance · Yunjie Fan, Yijie Pan, &amp; Pengtao Li</title>
+<meta name="author" content="Yunjie Fan, Yijie Pan, Pengtao Li">
+<meta name="description" content="A 16-week graduate seminar by Yunjie Fan, Yijie Pan, and Pengtao Li on optimal transport, Gromov–Wasserstein distance, and multivariate conformal prediction.">
 <style>html,body{margin:0;padding:0;background:#faf9f4}
 body:has(#gw[data-theme="night"]){background:#101f30}
 
@@ -65,7 +65,7 @@ body:has(#gw[data-theme="night"]){background:#101f30}
 #gw .primary:hover{background:var(--rust)}
 #gw .plate{width:103%;margin-left:0;align-self:center}
 #gw .plate canvas{display:block;width:100%;height:auto;aspect-ratio:600/397}
-#gw figcaption{color:var(--quiet);text-align:center;font:italic 15px/1.4 var(--roman);margin:12px auto 0}
+#gw figcaption{color:var(--quiet);text-align:center;font:italic 15px/1.45 var(--roman);margin:12px auto 0;max-width:57ch;text-wrap:pretty}
 #gw figcaption span{color:var(--rust);font-style:normal;margin-right:7px}
 #gw .outline{border-top:1px solid var(--rule);padding-block:32px 58px}
 #gw .bar{justify-content:space-between;gap:16px}
@@ -116,7 +116,7 @@ body:has(#gw[data-theme="night"]){background:#101f30}
 #gw .assignment .read{margin-top:10px}
 #gw .check{font-size:15px;color:var(--body);margin-top:17px;max-width:86ch;padding-left:18px;border-left:2px solid var(--rust)}
 #gw .check strong{font-weight:600;color:var(--ink)}
-#gw .search-box{border:1px solid var(--rule);border-radius:4px;padding:0 15px;gap:12px;color:var(--quiet);width:min(100%,535px);margin:28px 0 13px}
+#gw .search-box{border:1px solid var(--quiet);border-radius:4px;padding:0 15px;gap:12px;color:var(--quiet);width:min(100%,535px);margin:28px 0 13px}
 #gw .search-box input{font:inherit;width:100%;min-width:0;color:var(--ink);background:none;border:none;line-height:46px}
 #gw .search-box input::placeholder{color:var(--quiet)}
 #gw .search-box:focus-within{outline:2px solid var(--rust);outline-offset:1px}
@@ -170,7 +170,7 @@ body:has(#gw[data-theme="night"]){background:#101f30}
   #gw .mast .shell{height:auto;display:grid;grid-template-columns:1fr auto;gap:0}
   #gw .brand{min-height:61px;font-size:23px;justify-self:start}
   #gw .mark{width:34px;height:34px}
-  #gw nav{grid-area:2 / 1 / 3 / 3;width:100%;justify-content:space-between;gap:8px;font-size:clamp(13px,3.55cqw,16px)}
+  #gw nav{grid-area:2 / 1 / 3 / 3;width:100%;justify-content:space-between;gap:8px;font-size:clamp(14px,3.7cqw,16px)}
   #gw nav a{min-height:44px}
   #gw nav a[aria-current]:after{bottom:-1px}
   #gw .appearance:before{display:none}
@@ -219,13 +219,13 @@ body:has(#gw[data-theme="night"]){background:#101f30}
 @container(max-width:370px){
   #gw .hero .actions{gap:13px}
   #gw .hero .primary{padding-inline:12px;gap:9px}
-  #gw nav{font-size:12.5px;gap:6px}
+  #gw nav{font-size:14px;gap:6px}
   #gw h2{font-size:25px}
   #gw .bar .link{font-size:13px;gap:4px}
   #gw .hero .link{font-size:13.5px}
   #gw .topic summary{gap:7px;font-size:21px}
   #gw .hero .textlink svg{display:none}
-  #gw figcaption{font-size:12.5px}
+  #gw figcaption{font-size:13.5px}
 }
 
 #gw .read a{display:block;width:fit-content;padding:4px 0}
@@ -240,8 +240,69 @@ body:has(#gw[data-theme="night"]){background:#101f30}
 #gw .topic h3{overflow-wrap:anywhere}
 #gw .skip{position:absolute;top:-100px;left:12px;background:var(--paper);padding:9px;z-index:1}
 #gw .skip:focus{top:10px}
+#gw .start{display:grid;grid-template-columns:29% 1fr;gap:3%;border-top:1px solid var(--rule);padding:27px 0 30px}
+#gw .start h2{margin:8px 0 12px}
+#gw .start p{font-size:15px;color:var(--body)}
+#gw .start ul{list-style:none;padding:0}
+#gw .start li{display:grid;align-items:center;grid-template-columns:80px minmax(0,1fr);gap:14px}
+#gw .start li+li{border-top:1px solid var(--hair)}
+#gw .session{display:flex;align-items:center;min-height:44px;color:var(--rust);font-size:14px;font-weight:500}
+#gw .essential{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto 20px;gap:0 18px;padding:13px 0;min-height:48px;font:19px/1.32 var(--roman);letter-spacing:-.02em}
+#gw .essential small{font:14px/1.5 var(--sans);color:var(--quiet);letter-spacing:normal}
+#gw .essential [data-icon]{color:var(--rust)}
+#gw .essential:hover span:first-child,#gw .session:hover{text-decoration:underline;text-underline-offset:4px}
+#gw .essential:hover{color:var(--rust)}
+#gw .guide-index,#gw .section-index{display:flex;flex-wrap:wrap;gap:0 26px}
+#gw .guide-index{margin:5px 0 16px}
+#gw .section-index{margin:-10px 0 12px;border-bottom:1px solid var(--hair);padding-bottom:8px}
+#gw :is(.guide-index,.section-index,.section-label) a{display:inline-flex;align-items:center;color:var(--rust);font-size:15px;min-height:44px;gap:7px;font-weight:500}
+#gw .guide-index a:after{content:"↓";font-size:16px}
+#gw :is(.guide-index,.section-index,.section-label) a:hover{text-decoration:underline;text-underline-offset:4px}
+#gw .section-label a{font-size:14px}
+#gw .section-label h3{scroll-margin-top:22px}
+#gw .topic section{scroll-margin-top:10px}
+#gw .topic .status{display:inline-block;color:var(--body);font-size:13px;font-weight:600}
+#gw .citation .source a{display:inline-flex;align-items:center;min-height:28px;min-width:30px}
+#gw .topic .subject{min-width:0}
+#gw .result-count:empty{margin:0}
+#gw .format summary{min-height:44px}
+@container(max-width:1070px){
+  #gw .start{grid-template-columns:27% 1fr}
+  #gw .essential{grid-template-columns:minmax(0,1fr) 20px;gap:4px 9px}
+  #gw .essential [data-icon]{grid-area:1/2/3/3}
+  #gw .essential small{grid-column:1}
+}
+@container(max-width:825px){
+  #gw .section-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  #gw .section-label h3{margin:0}
+  #gw .section-label a{white-space:nowrap}
+  #gw .start{grid-template-columns:1fr;gap:12px}
+  #gw .start h2{margin:0 0 7px}
+  #gw .guide-index{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+}
+@container(max-width:720px){
+  #gw .start{padding:25px 0 15px}
+  #gw .start li{grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:start}
+  #gw .session{min-height:50px}
+  #gw .essential{font-size:18px}
+  #gw .essential [data-icon]{align-self:start;margin-top:3px}
+  #gw :is(.guide-index,.section-index) a{font-size:14px;gap:5px}
+  #gw .section-index{gap:0 19px}
+  #gw .read a,#gw .citation h4 a{display:block;width:fit-content;min-height:44px;padding-block:9px}
+  #gw .citation .source{margin-top:0}
+  #gw .citation .source a{min-height:44px;min-width:44px;justify-content:center}
+  #gw .citation+.citation{margin-top:14px;padding-top:10px}
+  #gw .citation strong+a{padding-top:2px}
+  #gw .section-label{margin-bottom:5px}
+}
+@container(max-width:380px){
+  #gw .topic summary{display:grid;grid-template-columns:1fr 24px;gap:5px 12px;padding-block:17px}
+  #gw .topic .count{margin-left:0}
+  #gw .topic .expander{grid-area:1/2/3/3}
+  #gw .guide-index a:after{display:none}
+}
 @media print{
-  #gw .appearance,#gw .jump,#gw .actions,#gw .search-box,#gw nav{display:none}
+  #gw .guide-index,#gw .section-index,#gw .section-label a,#gw .appearance,#gw .jump,#gw .actions,#gw .search-box,#gw nav{display:none}
   #gw .hero{grid-template-columns:1fr}
   #gw .plate{width:55%;margin:auto}
   #gw .citation,#gw .assignment{break-inside:avoid}
@@ -271,7 +332,7 @@ body:has(#gw[data-theme="night"]){background:#101f30}
       <div>
         <p class="kicker">16-week graduate seminar</p>
         <h1 tabindex="-1"><span>Gromov–Wasserstein</span> <em>Distance</em></h1>
-        <p class="byline">Yunjie Fan <i>&amp;</i> Yijie Pan</p>
+        <p class="byline">Yunjie&nbsp;Fan, Yijie&nbsp;Pan, <i>&amp;</i>&nbsp;Pengtao&nbsp;Li</p>
         <p class="dek">We study how to compare spaces by their internal distances and how optimal transport can inform multivariate conformal prediction.</p>
         <div class="actions">
           <a class="link primary" href="#schedule">View schedule <span data-icon="arrow"></span></a>
@@ -280,8 +341,37 @@ body:has(#gw[data-theme="night"]){background:#101f30}
       </div>
       <figure class="plate">
         <canvas width="1800" height="1191" role="img" aria-label="A blue torus and a copper undulating surface. Dashed curves connect sample points across the two spaces to illustrate a coupling."></canvas>
-        <figcaption><span>Fig. 1</span> A coupling π between metric measure spaces.</figcaption>
+        <figcaption><span>Fig. 1</span> Each dashed line shows a pair of points in the coupling π. For two such pairs, GW compares the distance within X with the distance within Y.</figcaption>
       </figure>
+    </section>
+    <section class="start" aria-labelledby="start-title">
+      <div>
+        <h2 id="start-title">Start here</h2>
+        <p>16 weeks · 48 contact hours</p>
+      </div>
+      <ul>
+        <li>
+          <a class="session" href="#week-1">Week 01</a>
+          <a class="essential" href="https://arxiv.org/abs/1803.00567" target="_blank" rel="noopener noreferrer">
+            <span>Computational Optimal Transport</span><small>Peyré &amp; Cuturi</small>
+            <span data-icon="diagonal"></span><span class="sr"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a class="session" href="#week-5">Week 05</a>
+          <a class="essential" href="https://www.mdpi.com/2075-1680/3/3/335" target="_blank" rel="noopener noreferrer">
+            <span>The Gromov–Wasserstein Distance: A Brief Overview</span><small>Mémoli</small>
+            <span data-icon="diagonal"></span><span class="sr"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a class="session" href="#week-9">Week 09</a>
+          <a class="essential" href="https://jmlr.org/papers/v9/shafer08a.html" target="_blank" rel="noopener noreferrer">
+            <span>A Tutorial on Conformal Prediction</span><small>Shafer &amp; Vovk</small>
+            <span data-icon="diagonal"></span><span class="sr"> (opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
     </section>
     <section class="outline">
       <div class="bar"><h2>Seminar outline</h2><a class="link" href="#schedule">All 16 weeks <span data-icon="arrow"></span></a></div>
@@ -346,30 +436,31 @@ body:has(#gw[data-theme="night"]){background:#101f30}
   <article class="page" id="bibliography" data-page="bibliography">
     <p class="kicker">Reading guide</p>
     <h1 tabindex="-1">Bibliography</h1>
-    <p class="intro">Browse by topic or search the reading guides. Some works appear in more than one guide. Links identify the readings. The seminar has not independently checked every paper or proof.</p>
+    <p class="intro">Some works appear in multiple guides. Preprint labels describe the linked version. Withdrawn papers are listed for reference only. We have not checked every proof.</p>
     <label class="search-box" hidden><span data-icon="search"></span><input type="search" aria-label="Search by title, author or keyword" placeholder="Search by title, author or keyword" autocomplete="off" spellcheck="false"></label>
     <p class="result-count" role="status"></p>
-    <div class="topics"><details class="topic" id="optimal-transport"><summary><span class="subject">Optimal transport</span><span class="count">29 entries</span><span class="expander" aria-hidden="true"></span></summary><section><h3>Foundations and geometry</h3><div><div class="citation"><h4><a href="https://www.math.utoronto.ca/mccann/assignments/477/Kantorovich42.pdf" target="_blank" rel="noopener noreferrer">On the Translocation of Masses<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">L. V. Kantorovich (1942, English translation)</p></div>
+    <div class="guide-index" role="group" aria-label="Jump to topic" hidden></div>
+    <div class="topics"><details class="topic" id="optimal-transport"><summary><span class="subject">Optimal transport</span><span class="count">29 entries</span><span class="expander" aria-hidden="true"></span></summary><section id="ot-geometry" data-short="Geometry"><h3>Foundations and geometry</h3><div><div class="citation"><h4><a href="https://www.math.utoronto.ca/mccann/assignments/477/Kantorovich42.pdf" target="_blank" rel="noopener noreferrer">On the Translocation of Masses<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">L. V. Kantorovich (1942, English translation)</p></div>
 <div class="citation"><h4><a href="https://doi.org/10.1002/cpa.3160440402" target="_blank" rel="noopener noreferrer">Polar Factorization and Monotone Rearrangement of Vector-valued Functions<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Yann Brenier (1991), Communications on Pure and Applied Mathematics</p></div>
 <div class="citation"><h4><a href="https://www.math.ucla.edu/~wgangbo/publications/geo.pdf" target="_blank" rel="noopener noreferrer">The Geometry of Optimal Transportation<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Wilfrid Gangbo &amp; Robert J. McCann (1996)</p></div>
 <div class="citation"><h4><a href="https://www.ceremade.dauphine.fr/~carlier/brenierbenamou.pdf" target="_blank" rel="noopener noreferrer">A Computational Fluid Mechanics Solution to the Monge-Kantorovich Mass Transfer Problem<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Jean-David Benamou &amp; Yann Brenier (2000)</p></div>
 <div class="citation"><h4><a href="https://doi.org/10.1007/978-3-540-71050-9" target="_blank" rel="noopener noreferrer">Optimal Transport: Old and New<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Cédric Villani (2009), Springer</p></div>
 <div class="citation"><h4><a href="https://doi.org/10.1007/978-3-319-20828-2" target="_blank" rel="noopener noreferrer">Optimal Transport for Applied Mathematicians<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Filippo Santambrogio (2015), Springer</p></div>
-<div class="citation"><h4><a href="https://arxiv.org/abs/1803.00567" target="_blank" rel="noopener noreferrer">Computational Optimal Transport<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Gabriel Peyré &amp; Marco Cuturi (2018 preprint, 2019 monograph)</p></div>
+<div class="citation"><h4><a href="https://arxiv.org/abs/1803.00567" target="_blank" rel="noopener noreferrer">Computational Optimal Transport<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Gabriel Peyré &amp; Marco Cuturi (2018 preprint) · <span class="status">2019 monograph</span></p></div>
 <div class="citation"><h4><a href="https://doi.org/10.1137/100805741" target="_blank" rel="noopener noreferrer">Barycenters in the Wasserstein Space<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Martial Agueh &amp; Guillaume Carlier (2011), SIAM</p></div></div></section>
-<section><h3>Computation and regularization</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/1306.0895" target="_blank" rel="noopener noreferrer">Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Marco Cuturi (2013)</p></div>
+<section id="ot-computation" data-short="Computation"><h3>Computation and regularization</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/1306.0895" target="_blank" rel="noopener noreferrer">Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Marco Cuturi (2013)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1310.4375" target="_blank" rel="noopener noreferrer">Fast Computation of Wasserstein Barycenters<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Marco Cuturi &amp; Arnaud Doucet (2013 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1605.08527" target="_blank" rel="noopener noreferrer">Stochastic Optimization for Large-scale Optimal Transport<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Genevay, Cuturi, Peyré &amp; Bach (2016)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1705.09634" target="_blank" rel="noopener noreferrer">Near-linear Time Approximation Algorithms for Optimal Transport via Sinkhorn Iteration<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Altschuler, Weed &amp; Rigollet (2017)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1810.08278" target="_blank" rel="noopener noreferrer">Interpolating between Optimal Transport and MMD using Sinkhorn Divergences<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Feydy, Séjourné, Vialard, Amari, Trouvé &amp; Peyré (2018 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1810.02733" target="_blank" rel="noopener noreferrer">Sample Complexity of Sinkhorn Divergences<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Genevay, Chizat, Bach, Cuturi &amp; Peyré (2018 preprint)</p></div></div></section>
-<section><h3>Sliced and unbalanced transport</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/1508.07941" target="_blank" rel="noopener noreferrer">Optimal Entropy-Transport Problems and a New Hellinger-Kantorovich Distance between Positive Measures<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Liero, Mielke &amp; Savaré (2015 preprint)</p></div>
+<section id="ot-sliced" data-short="Sliced &amp; unbalanced"><h3>Sliced and unbalanced transport</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/1508.07941" target="_blank" rel="noopener noreferrer">Optimal Entropy-Transport Problems and a New Hellinger-Kantorovich Distance between Positive Measures<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Liero, Mielke &amp; Savaré (2015 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1607.05816" target="_blank" rel="noopener noreferrer">Scaling Algorithms for Unbalanced Transport Problems<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Chizat, Peyré, Schmitzer &amp; Vialard (2016 preprint)</p></div>
 <div class="citation"><h4><a href="https://vcg.seas.harvard.edu/publications/20140101-sliced-and-radon-wasserstein-barycenters-of-measures" target="_blank" rel="noopener noreferrer">Sliced and Radon Wasserstein Barycenters of Measures<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Bonneel, Rabin, Peyré &amp; Pfister (2015)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1902.00434" target="_blank" rel="noopener noreferrer">Generalized Sliced Wasserstein Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Kolouri, Nadjahi, Şimşekli, Badeau &amp; Rohde (2019)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2003.05783" target="_blank" rel="noopener noreferrer">Statistical and Topological Properties of Sliced Probability Divergences<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Nadjahi, Durmus, Chizat, Kolouri, Shahrampour &amp; Şimşekli (2020)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2210.09160" target="_blank" rel="noopener noreferrer">Statistical, Robustness, and Computational Guarantees for Sliced Wasserstein Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Nietert, Sadhu, Goldfeld &amp; Kato (2022)</p></div></div></section>
-<section><h3>Statistical rates, maps and multivariate ranks</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/1312.2128" target="_blank" rel="noopener noreferrer">On the Rate of Convergence in Wasserstein Distance of the Empirical Measure<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Fournier &amp; Guillin (2015, 2013 preprint)</p></div>
+<section id="ot-ranks" data-short="Rates &amp; ranks"><h3>Statistical rates, maps and multivariate ranks</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/1312.2128" target="_blank" rel="noopener noreferrer">On the Rate of Convergence in Wasserstein Distance of the Empirical Measure<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Fournier &amp; Guillin (2015, 2013 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1707.00087" target="_blank" rel="noopener noreferrer">Sharp Asymptotic and Finite-sample Rates of Convergence of Empirical Measures in Wasserstein Distance<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Weed &amp; Bach (2019, 2017 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1905.05828" target="_blank" rel="noopener noreferrer">Minimax Estimation of Smooth Optimal Transport Maps<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Hütter &amp; Rigollet (2019 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2107.01718" target="_blank" rel="noopener noreferrer">Rates of Estimation of Optimal Transport Maps using Plug-in Estimators via Barycentric Projections<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Deb, Ghosal &amp; Sen (2021)</p></div>
@@ -378,78 +469,78 @@ body:has(#gw[data-theme="night"]){background:#101f30}
 <div class="citation"><h4><a href="https://arxiv.org/abs/1412.8434" target="_blank" rel="noopener noreferrer">Monge-Kantorovich Depth, Quantiles, Ranks, and Signs<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Chernozhukov, Galichon, Hallin &amp; Henry (2014 preprint, Annals of Statistics 2017) · <a href="https://doi.org/10.1214/16-AOS1450" target="_blank" rel="noopener noreferrer">DOI<span class="sr"> (opens in a new tab)</span></a></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1905.05340" target="_blank" rel="noopener noreferrer">Multivariate Ranks and Quantiles using Optimal Transport: Consistency, Rates, and Nonparametric Testing<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Ghosal &amp; Sen (2019 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1909.08733" target="_blank" rel="noopener noreferrer">Multivariate Rank-based Distribution-free Nonparametric Testing using Measure Transportation<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Deb &amp; Sen (2019 preprint)</p></div></div></section></details>
-<details class="topic" id="gromov-wasserstein"><summary><span class="subject">Gromov–Wasserstein</span><span class="count">29 entries</span><span class="expander" aria-hidden="true"></span></summary><section><h3>Foundations and distance distributions</h3><div><div class="citation"><h4><a href="https://doi.org/10.1007/s10208-011-9093-5" target="_blank" rel="noopener noreferrer">Gromov–Wasserstein Distances and the Metric Approach to Object Matching<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Mémoli (2011), Foundations of Computational Mathematics</p></div>
-<div class="citation"><h4><a href="https://www.mdpi.com/2075-1680/3/3/335" target="_blank" rel="noopener noreferrer">The Gromov–Wasserstein Distance: A Brief Overview<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Mémoli (2014), Axioms</p></div>
+<details class="topic" id="gromov-wasserstein" data-short="GW distance"><summary><span class="subject">Gromov–Wasserstein</span><span class="count">29 entries</span><span class="expander" aria-hidden="true"></span></summary><section id="gw-foundations" data-short="Foundations"><h3>Foundations and distance distributions</h3><div><div class="citation"><h4><a href="https://doi.org/10.1007/s10208-011-9093-5" target="_blank" rel="noopener noreferrer">Gromov–Wasserstein Distances and the Metric Approach to Object Matching<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Mémoli (2011), Foundations of Computational Mathematics</p></div>
+<div class="citation"><h4><a href="https://www.mdpi.com/2075-1680/3/3/335" target="_blank" rel="noopener noreferrer">The Gromov–Wasserstein Distance: A Brief Overview<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Mémoli (2014), Axioms · <span class="status">Peer reviewed</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1208.0434" target="_blank" rel="noopener noreferrer">The space of spaces: curvature bounds and gradient flows on the space of metric measure spaces<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Sturm (2012 preprint, 2023 memoir)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1810.09646" target="_blank" rel="noopener noreferrer">Distance distributions and inverse problems for metric measure spaces<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Mémoli &amp; Needham (2022), Studies in Applied Mathematics · <a href="https://doi.org/10.1111/sapm.12526" target="_blank" rel="noopener noreferrer">DOI<span class="sr"> (opens in a new tab)</span></a></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2212.14123" target="_blank" rel="noopener noreferrer">Comparison Results for Gromov-Wasserstein and Gromov-Monge Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Mémoli &amp; Needham (2022 preprint, revised 2024)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1808.04337" target="_blank" rel="noopener noreferrer">The Gromov-Wasserstein distance between networks and stable network invariants<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Chowdhury &amp; Mémoli (2019), Information and Inference</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2104.07970" target="_blank" rel="noopener noreferrer">Gromov–Wasserstein distances between Gaussian distributions<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Delon, Desolneux &amp; Salmona (2022), Journal of Applied Probability</p></div>
-<div class="citation"><h4><a href="https://www.jmlr.org/beta/papers/v26/24-2189.html" target="_blank" rel="noopener noreferrer">The Z-Gromov-Wasserstein Distance<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Bauer, Mémoli, Needham &amp; Nishino (2025), JMLR</p></div>
+<div class="citation"><h4><a href="https://www.jmlr.org/beta/papers/v26/24-2189.html" target="_blank" rel="noopener noreferrer">The Z-Gromov-Wasserstein Distance<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Bauer, Mémoli, Needham &amp; Nishino (2025), JMLR · <span class="status">Published</span></p></div>
 <div class="citation"><h4><a href="https://www.sciencedirect.com/science/article/pii/S1063520310001107" target="_blank" rel="noopener noreferrer">A spectral notion of Gromov–Wasserstein distance and related methods<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Mémoli (2011), Applied and Computational Harmonic Analysis</p></div>
-<div class="citation"><h4><a href="https://arxiv.org/abs/2612.13644" target="_blank" rel="noopener noreferrer">The G-equivariant Gromov–Wasserstein distance<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Mémoli, Needham &amp; Nguyen (Dec 2026 preprint)</p></div></div></section>
-<section><h3>Computation and approximate transport</h3><div><div class="citation"><h4><a href="https://proceedings.mlr.press/v48/peyre16.html" target="_blank" rel="noopener noreferrer">Gromov-Wasserstein Averaging of Kernel and Distance Matrices<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Peyré, Cuturi &amp; Solomon (2016), ICML</p></div>
+<div class="citation"><h4><a href="https://arxiv.org/abs/2612.13644" target="_blank" rel="noopener noreferrer">The G-equivariant Gromov–Wasserstein distance<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Mémoli, Needham &amp; Nguyen · <span class="status">Dec 2026 preprint</span></p></div></div></section>
+<section id="gw-computation" data-short="Computation"><h3>Computation and approximate transport</h3><div><div class="citation"><h4><a href="https://proceedings.mlr.press/v48/peyre16.html" target="_blank" rel="noopener noreferrer">Gromov-Wasserstein Averaging of Kernel and Distance Matrices<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Peyré, Cuturi &amp; Solomon (2016), ICML · <span class="status">Peer reviewed</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1905.10124" target="_blank" rel="noopener noreferrer">Sliced Gromov-Wasserstein<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Vayer, Flamary, Tavenard, Chapel &amp; Courty (2019), NeurIPS</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2104.02013" target="_blank" rel="noopener noreferrer">Quantized Gromov-Wasserstein<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Chowdhury, Miller &amp; Needham (2021)</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v162/scetbon22b.html" target="_blank" rel="noopener noreferrer">Linear-Time Gromov Wasserstein Distances using Low Rank Couplings and Costs<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Scetbon, Peyré &amp; Cuturi (2022), ICML</p></div>
-<div class="citation"><h4><a href="https://jmlr.org/beta/papers/v25/24-0039.html" target="_blank" rel="noopener noreferrer">Entropic Gromov-Wasserstein Distances: Stability and Algorithms<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Rioux, Goldfeld &amp; Kato (2024), JMLR</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v306/houry26a.html" target="_blank" rel="noopener noreferrer">Gromov-Wasserstein at Scale, Beyond Squared Norms<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Houry, Feydy &amp; Vialard (2026), ICML</p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v162/scetbon22b.html" target="_blank" rel="noopener noreferrer">Linear-Time Gromov Wasserstein Distances using Low Rank Couplings and Costs<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Scetbon, Peyré &amp; Cuturi (2022), ICML · <span class="status">Published</span></p></div>
+<div class="citation"><h4><a href="https://jmlr.org/beta/papers/v25/24-0039.html" target="_blank" rel="noopener noreferrer">Entropic Gromov-Wasserstein Distances: Stability and Algorithms<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Rioux, Goldfeld &amp; Kato (2024), JMLR · <span class="status">Published</span></p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v306/houry26a.html" target="_blank" rel="noopener noreferrer">Gromov-Wasserstein at Scale, Beyond Squared Norms<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Houry, Feydy &amp; Vialard (2026), ICML · <span class="status">Published</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2009.04266" target="_blank" rel="noopener noreferrer">The Unbalanced Gromov Wasserstein Distance: Conic Formulation and Relaxation<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Séjourné, Vialard &amp; Peyré (2021), NeurIPS</p></div></div></section>
-<section><h3>Statistical theory</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/2212.12848" target="_blank" rel="noopener noreferrer">Gromov-Wasserstein Distances: Entropic Regularization, Duality, and Sample Complexity<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Zhang, Goldfeld, Mroueh &amp; Sriperumbudur (2022 preprint, revised 2023)</p></div>
+<section id="gw-statistics" data-short="Statistics"><h3>Statistical theory</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/2212.12848" target="_blank" rel="noopener noreferrer">Gromov-Wasserstein Distances: Entropic Regularization, Duality, and Sample Complexity<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Zhang, Goldfeld, Mroueh &amp; Sriperumbudur (2022 preprint, revised 2023)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2006.12287" target="_blank" rel="noopener noreferrer">Gromov-Wasserstein Distance based Object Matching: Asymptotic Inference<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Weitkamp, Proksch, Tameling &amp; Munk (2020 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2410.18006" target="_blank" rel="noopener noreferrer">Limit Laws for Gromov-Wasserstein Alignment with Applications to Testing Graph Isomorphisms<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Rioux, Goldfeld &amp; Kato (2024 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2508.03985" target="_blank" rel="noopener noreferrer">Convergence of empirical Gromov-Wasserstein distance<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Kato &amp; Wang (2025 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2611.26499" target="_blank" rel="noopener noreferrer">The Rate of Convergence of Empirical (p,q)-Gromov-Wasserstein Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Leung, Okada &amp; Wong (2026 preprint)</p></div></div></section>
-<section><h3>Applications</h3><div><div class="citation"><h4><a href="https://proceedings.mlr.press/v97/titouan19a.html" target="_blank" rel="noopener noreferrer">Optimal Transport for structured data with application on graphs<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Vayer et al. (2019), ICML</p></div>
+<section id="gw-applications" data-short="Applications"><h3>Applications</h3><div><div class="citation"><h4><a href="https://proceedings.mlr.press/v97/titouan19a.html" target="_blank" rel="noopener noreferrer">Optimal Transport for structured data with application on graphs<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Vayer et al. (2019), ICML · <span class="status">Published</span></p></div>
 <div class="citation"><h4><a href="https://aclanthology.org/D18-1214/" target="_blank" rel="noopener noreferrer">Gromov-Wasserstein Alignment of Word Embedding Spaces<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Alvarez-Melis &amp; Jaakkola (2018), EMNLP</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v97/bunne19a.html" target="_blank" rel="noopener noreferrer">Learning Generative Models across Incomparable Spaces<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Bunne, Alvarez-Melis, Krause &amp; Jegelka (2019), ICML</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v130/chowdhury21a.html" target="_blank" rel="noopener noreferrer">Generalized Spectral Clustering via Gromov-Wasserstein Learning<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Chowdhury &amp; Needham (2021), AISTATS</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v337/melo26a.html" target="_blank" rel="noopener noreferrer">Conformal Graph Prediction with Z-Gromov Wasserstein Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Melo, de Saivre, Calissano &amp; d’Alché-Buc (2026), UAI · <a href="https://arxiv.org/abs/2603.02460" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a></p></div></div></section>
-<section><h3>Tools and important caveats</h3><div><div class="citation"><h4><a href="https://pythonot.github.io/user_guide.html" target="_blank" rel="noopener noreferrer">Python Optimal Transport documentation<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Software documentation</p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v97/bunne19a.html" target="_blank" rel="noopener noreferrer">Learning Generative Models across Incomparable Spaces<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Bunne, Alvarez-Melis, Krause &amp; Jegelka (2019), ICML · <span class="status">Published</span></p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v130/chowdhury21a.html" target="_blank" rel="noopener noreferrer">Generalized Spectral Clustering via Gromov-Wasserstein Learning<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Chowdhury &amp; Needham (2021), AISTATS · <span class="status">Published</span></p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v337/melo26a.html" target="_blank" rel="noopener noreferrer">Conformal Graph Prediction with Z-Gromov Wasserstein Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Melo, de Saivre, Calissano &amp; d’Alché-Buc (2026), UAI · <a href="https://arxiv.org/abs/2603.02460" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a> · <span class="status">Published</span></p></div></div></section>
+<section id="gw-tools" data-short="Tools &amp; caveats"><h3>Tools and important caveats</h3><div><div class="citation"><h4><a href="https://pythonot.github.io/user_guide.html" target="_blank" rel="noopener noreferrer">Python Optimal Transport documentation<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Software documentation</p></div>
 <div class="citation"><h4><strong>Withdrawn · </strong><a href="https://arxiv.org/abs/2605.14981" target="_blank" rel="noopener noreferrer">Distance-Matrix Wasserstein Statistics for Scalable Gromov–Wasserstein Learning<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Xu &amp; Wu (2026)</p></div></div></section></details>
-<details class="topic" id="multivariate-conformal-prediction"><summary><span class="subject">Multivariate conformal prediction</span><span class="count">31 entries</span><span class="expander" aria-hidden="true"></span></summary><section><h3>Foundations</h3><div><div class="citation"><h4><a href="https://doi.org/10.1007/b106715" target="_blank" rel="noopener noreferrer">Algorithmic Learning in a Random World<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Vovk, Gammerman &amp; Shafer (2005), Springer</p></div>
-<div class="citation"><h4><a href="https://jmlr.org/papers/v9/shafer08a.html" target="_blank" rel="noopener noreferrer">A Tutorial on Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Shafer &amp; Vovk (2008), JMLR</p></div>
+<details class="topic" id="multivariate-conformal-prediction" data-short="Conformal prediction"><summary><span class="subject">Multivariate conformal prediction</span><span class="count">31 entries</span><span class="expander" aria-hidden="true"></span></summary><section id="cp-foundations" data-short="Foundations"><h3>Foundations</h3><div><div class="citation"><h4><a href="https://doi.org/10.1007/b106715" target="_blank" rel="noopener noreferrer">Algorithmic Learning in a Random World<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Vovk, Gammerman &amp; Shafer (2005), Springer</p></div>
+<div class="citation"><h4><a href="https://jmlr.org/papers/v9/shafer08a.html" target="_blank" rel="noopener noreferrer">A Tutorial on Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Shafer &amp; Vovk (2008), JMLR · <span class="status">Peer reviewed</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2107.07511" target="_blank" rel="noopener noreferrer">A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Angelopoulos &amp; Bates (2023), arXiv version of their tutorial</p></div></div></section>
-<section><h3>Optimal transport and CP intersections</h3><div><div class="citation"><h4><a href="https://proceedings.mlr.press/v267/thurin25a.html" target="_blank" rel="noopener noreferrer">Optimal transport-based conformal prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Thurin, Nadjahi &amp; Boyer (2025), ICML · <a href="https://arxiv.org/abs/2501.18991" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a></p></div>
+<section id="cp-transport" data-short="Transport"><h3>Optimal transport and CP intersections</h3><div><div class="citation"><h4><a href="https://proceedings.mlr.press/v267/thurin25a.html" target="_blank" rel="noopener noreferrer">Optimal transport-based conformal prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Thurin, Nadjahi &amp; Boyer (2025), ICML · <a href="https://arxiv.org/abs/2501.18991" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a> · <span class="status">Peer reviewed</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2502.03609" target="_blank" rel="noopener noreferrer">Multivariate Conformal Prediction using Optimal Transport<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Klein, Bethune, Ndiaye &amp; Cuturi (2025 preprint, TMLR 2026)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2509.25444" target="_blank" rel="noopener noreferrer">Neural Optimal Transport Meets Multivariate Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Kondratyev, Fishkov, Kotelevskii, Hegazy, Flamary, Panov &amp; Moulines (2025 preprint, ICLR 2026) · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/7de665476d0adc8a54d3b8744f932bbf-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">ICLR<span class="sr"> (opens in a new tab)</span></a></p></div>
-<div class="citation"><h4><a href="https://arxiv.org/abs/2610.14907" target="_blank" rel="noopener noreferrer">Minimum Volume Optimal Transport for Multivariate Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Zhang, Ren, Wang, Bao &amp; Zou (2026 preprint)</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v306/conrad26a.html" target="_blank" rel="noopener noreferrer">Geometric Conformal Prediction with Spatial Ranks and Multivariate Quantiles<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Conrad, Moulines &amp; Perez (2026), ICML</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v337/melo26a.html" target="_blank" rel="noopener noreferrer">Conformal Graph Prediction with Z-Gromov Wasserstein Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Melo, de Saivre, Calissano &amp; d’Alché-Buc (2026), UAI · <a href="https://arxiv.org/abs/2603.02460" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a></p></div>
+<div class="citation"><h4><a href="https://arxiv.org/abs/2610.14907" target="_blank" rel="noopener noreferrer">Minimum Volume Optimal Transport for Multivariate Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Zhang, Ren, Wang, Bao &amp; Zou · <span class="status">2026 preprint</span></p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v306/conrad26a.html" target="_blank" rel="noopener noreferrer">Geometric Conformal Prediction with Spatial Ranks and Multivariate Quantiles<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Conrad, Moulines &amp; Perez (2026), ICML · <span class="status">Published</span></p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v337/melo26a.html" target="_blank" rel="noopener noreferrer">Conformal Graph Prediction with Z-Gromov Wasserstein Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Melo, de Saivre, Calissano &amp; d’Alché-Buc (2026), UAI · <a href="https://arxiv.org/abs/2603.02460" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a> · <span class="status">Published</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2511.15146v2" target="_blank" rel="noopener noreferrer">Beyond Uncertainty Sets: Leveraging Optimal Transport to Extend Conformal Predictive Distributions to Multivariate Settings<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Eugene Ndiaye (2025 preprint, September 2026 v2)</p></div></div></section>
-<section><h3>Transductive, no-extra-split, interpretable, or shape-optimized methods</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/2512.15383" target="_blank" rel="noopener noreferrer">Interpretable Multivariate Conformal Prediction with Fast Transductive Standardization<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Fan &amp; Sesia (2025 preprint)</p></div>
+<section id="cp-methods" data-short="Region design"><h3>Transductive, no-extra-split, interpretable, or shape-optimized methods</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/2512.15383" target="_blank" rel="noopener noreferrer">Interpretable Multivariate Conformal Prediction with Fast Transductive Standardization<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Fan &amp; Sesia (2025 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2605.12341v2" target="_blank" rel="noopener noreferrer">Multi-Variable Conformal Prediction: Optimizing Prediction Sets using Multiple Calibration Variables<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Lützow, Garatti, Campi, Lindemann &amp; Althoff (2026), accepted NeurIPS 2026 according to arXiv</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v329/rousseau26a.html" target="_blank" rel="noopener noreferrer">Scaling-Score Conformal Prediction for Multi-Target Regression<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Rousseau &amp; Messoudi (2026), COPA · <a href="https://arxiv.org/abs/2609.17091" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a></p></div>
-<div class="citation"><h4><a href="https://arxiv.org/abs/2612.24683" target="_blank" rel="noopener noreferrer">Learning Output Partitions for Interpretable and Efficient Multivariate Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Alami, Izbicki, Ziegel &amp; Ben Taieb (2026 preprint)</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v266/johnstone25a.html" target="_blank" rel="noopener noreferrer">Exact and Approximate Conformal Inference for Multi-Output Regression<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Johnstone &amp; Ndiaye (2025), COPA</p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v329/rousseau26a.html" target="_blank" rel="noopener noreferrer">Scaling-Score Conformal Prediction for Multi-Target Regression<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Rousseau &amp; Messoudi (2026), COPA · <a href="https://arxiv.org/abs/2609.17091" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a> · <span class="status">Published</span></p></div>
+<div class="citation"><h4><a href="https://arxiv.org/abs/2612.24683" target="_blank" rel="noopener noreferrer">Learning Output Partitions for Interpretable and Efficient Multivariate Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Alami, Izbicki, Ziegel &amp; Ben Taieb · <span class="status">2026 preprint</span></p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v266/johnstone25a.html" target="_blank" rel="noopener noreferrer">Exact and Approximate Conformal Inference for Multi-Output Regression<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Johnstone &amp; Ndiaye (2025), COPA · <span class="status">Published</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2610.24246" target="_blank" rel="noopener noreferrer">CoCoNet: Convex Conformal Network for Multi-Dimensional Uncertainty Regions<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Moradi, Bruys, Van Hentenryck &amp; Zandehshavar (2026 preprint)</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v179/messoudi22a.html" target="_blank" rel="noopener noreferrer">Ellipsoidal conformal inference for Multi-Target Regression<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Messoudi, Destercke &amp; Rousseau (2022), COPA</p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v179/messoudi22a.html" target="_blank" rel="noopener noreferrer">Ellipsoidal conformal inference for Multi-Target Regression<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Messoudi, Destercke &amp; Rousseau (2022), COPA · <span class="status">Published</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2101.12002" target="_blank" rel="noopener noreferrer">Copula-based conformal prediction for Multi-Target Regression<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Messoudi, Destercke &amp; Rousseau (2021 preprint)</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v266/cyusa-mukama25a.html" target="_blank" rel="noopener noreferrer">Hierarchical Copula-based Conformal Prediction and Exact Validity via Nested Prediction Regions<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Cyusa Mukama, Messoudi, Rousseau &amp; Destercke (2025), COPA</p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v266/cyusa-mukama25a.html" target="_blank" rel="noopener noreferrer">Hierarchical Copula-based Conformal Prediction and Exact Validity via Nested Prediction Regions<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Cyusa Mukama, Messoudi, Rousseau &amp; Destercke (2025), COPA · <span class="status">Published</span></p></div>
 <div class="citation"><h4><a href="https://doi.org/10.1016/j.jmva.2025.105494" target="_blank" rel="noopener noreferrer">Conformal prediction for multivariate responses with Euclidean likelihood<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Gan &amp; Liu (2025), Journal of Multivariate Analysis</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2110.00816" target="_blank" rel="noopener noreferrer">Calibrated Multiple-Output Quantile Regression with Representation Learning<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Feldman, Bates &amp; Romano (2021 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2501.10533" target="_blank" rel="noopener noreferrer">A Unified Comparative Study with Generalized Conformity Scores for Multi-Output Conformal Regression<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Dheur, Fontana, Estievenart, Desobry &amp; Ben Taieb (2025 preprint)</p></div></div></section>
-<section><h3>Vector ranks and quantile foundations</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/1412.8434" target="_blank" rel="noopener noreferrer">Monge-Kantorovich Depth, Quantiles, Ranks, and Signs<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Chernozhukov, Galichon, Hallin &amp; Henry (2014 preprint, Annals of Statistics 2017) · <a href="https://doi.org/10.1214/16-AOS1450" target="_blank" rel="noopener noreferrer">DOI<span class="sr"> (opens in a new tab)</span></a></p></div>
+<section id="cp-ranks" data-short="Vector ranks"><h3>Vector ranks and quantile foundations</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/1412.8434" target="_blank" rel="noopener noreferrer">Monge-Kantorovich Depth, Quantiles, Ranks, and Signs<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Chernozhukov, Galichon, Hallin &amp; Henry (2014 preprint, Annals of Statistics 2017) · <a href="https://doi.org/10.1214/16-AOS1450" target="_blank" rel="noopener noreferrer">DOI<span class="sr"> (opens in a new tab)</span></a></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1806.01238" target="_blank" rel="noopener noreferrer">Distribution and quantile functions, ranks, and signs in dimension d: A measure transportation approach<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Hallin, del Barrio, Cuesta-Albertos &amp; Matrán (2021)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1909.08733" target="_blank" rel="noopener noreferrer">Multivariate Rank-based Distribution-free Nonparametric Testing using Measure Transportation<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Deb &amp; Sen (2019 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1406.4643" target="_blank" rel="noopener noreferrer">Vector Quantile Regression: An Optimal Transport Approach<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Carlier, Chernozhukov &amp; Galichon (2016)</p></div></div></section>
-<section><h3>Adjacent joint, batch, functional, and temporal inference</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/2409.13990" target="_blank" rel="noopener noreferrer">Batch Predictive Inference<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Lee, Tchetgen Tchetgen &amp; Dobriban (2024 preprint)</p></div>
+<section id="cp-adjacent" data-short="Related work"><h3>Adjacent joint, batch, functional, and temporal inference</h3><div><div class="citation"><h4><a href="https://arxiv.org/abs/2409.13990" target="_blank" rel="noopener noreferrer">Batch Predictive Inference<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Lee, Tchetgen Tchetgen &amp; Dobriban (2024 preprint)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2106.01792" target="_blank" rel="noopener noreferrer">Conformal Prediction Bands for Multivariate Functional Data<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Diquigiovanni, Fontana &amp; Vantini (2022)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2212.03281" target="_blank" rel="noopener noreferrer">Copula Conformal Prediction for Multi-step Time Series Forecasting<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Sun &amp; Yu (2022 preprint)</p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v235/xu24m.html" target="_blank" rel="noopener noreferrer">Conformal prediction for multi-dimensional time series by ellipsoidal sets<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Xu, Jiang &amp; Xie (2024), ICML · <a href="https://arxiv.org/abs/2403.03850" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a></p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v235/xu24m.html" target="_blank" rel="noopener noreferrer">Conformal prediction for multi-dimensional time series by ellipsoidal sets<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Xu, Jiang &amp; Xie (2024), ICML · <a href="https://arxiv.org/abs/2403.03850" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a> · <span class="status">Published</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2505.13769" target="_blank" rel="noopener noreferrer">Finding Distributions that Differ, with False Discovery Rate Control<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Lee, Dobriban &amp; Tchetgen Tchetgen (2025 preprint)</p></div></div></section></details>
-<details class="topic" id="bridges"><summary><span class="subject">Cross-topic bridges</span><span class="count">9 entries</span><span class="expander" aria-hidden="true"></span></summary><section><h3>Priority papers</h3><div><div class="citation"><h4><a href="https://proceedings.mlr.press/v337/melo26a.html" target="_blank" rel="noopener noreferrer">Conformal Graph Prediction with Z-Gromov Wasserstein Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Melo, de Saivre, Calissano &amp; d’Alché-Buc (2026), UAI · <a href="https://arxiv.org/abs/2603.02460" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a></p></div>
-<div class="citation"><h4><a href="https://proceedings.mlr.press/v267/thurin25a.html" target="_blank" rel="noopener noreferrer">Optimal transport-based conformal prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Thurin, Nadjahi &amp; Boyer (2025), ICML · <a href="https://arxiv.org/abs/2501.18991" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a></p></div>
+<details class="topic" id="bridges" data-short="Bridges"><summary><span class="subject">Cross-topic bridges</span><span class="count">9 entries</span><span class="expander" aria-hidden="true"></span></summary><section id="bridge-readings" data-short="Priority papers"><h3>Priority papers</h3><div><div class="citation"><h4><a href="https://proceedings.mlr.press/v337/melo26a.html" target="_blank" rel="noopener noreferrer">Conformal Graph Prediction with Z-Gromov Wasserstein Distances<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Melo, de Saivre, Calissano &amp; d’Alché-Buc (2026), UAI · <a href="https://arxiv.org/abs/2603.02460" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a> · <span class="status">Published</span></p></div>
+<div class="citation"><h4><a href="https://proceedings.mlr.press/v267/thurin25a.html" target="_blank" rel="noopener noreferrer">Optimal transport-based conformal prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Thurin, Nadjahi &amp; Boyer (2025), ICML · <a href="https://arxiv.org/abs/2501.18991" target="_blank" rel="noopener noreferrer">arXiv<span class="sr"> (opens in a new tab)</span></a> · <span class="status">Peer reviewed</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2502.03609" target="_blank" rel="noopener noreferrer">Multivariate Conformal Prediction using Optimal Transport<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Klein, Bethune, Ndiaye &amp; Cuturi (2025 preprint, TMLR 2026)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2509.25444" target="_blank" rel="noopener noreferrer">Neural Optimal Transport Meets Multivariate Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Kondratyev, Fishkov, Kotelevskii, Hegazy, Flamary, Panov &amp; Moulines (2025 preprint, ICLR 2026) · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/7de665476d0adc8a54d3b8744f932bbf-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">ICLR<span class="sr"> (opens in a new tab)</span></a></p></div>
-<div class="citation"><h4><a href="https://arxiv.org/abs/2610.14907" target="_blank" rel="noopener noreferrer">Minimum Volume Optimal Transport for Multivariate Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Zhang, Ren, Wang, Bao &amp; Zou (2026 preprint)</p></div>
+<div class="citation"><h4><a href="https://arxiv.org/abs/2610.14907" target="_blank" rel="noopener noreferrer">Minimum Volume Optimal Transport for Multivariate Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Zhang, Ren, Wang, Bao &amp; Zou · <span class="status">2026 preprint</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2605.12341v2" target="_blank" rel="noopener noreferrer">Multi-Variable Conformal Prediction: Optimizing Prediction Sets using Multiple Calibration Variables<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Lützow, Garatti, Campi, Lindemann &amp; Althoff (2026), accepted NeurIPS 2026 according to arXiv</p></div>
-<div class="citation"><h4><a href="https://arxiv.org/abs/2612.24683" target="_blank" rel="noopener noreferrer">Learning Output Partitions for Interpretable and Efficient Multivariate Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Alami, Izbicki, Ziegel &amp; Ben Taieb (2026 preprint)</p></div>
+<div class="citation"><h4><a href="https://arxiv.org/abs/2612.24683" target="_blank" rel="noopener noreferrer">Learning Output Partitions for Interpretable and Efficient Multivariate Conformal Prediction<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Alami, Izbicki, Ziegel &amp; Ben Taieb · <span class="status">2026 preprint</span></p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/1810.09646v5" target="_blank" rel="noopener noreferrer">Distance distributions and inverse problems for metric measure spaces<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Facundo Mémoli and Tom Needham (2018 preprint, final revision 2022)</p></div>
 <div class="citation"><h4><a href="https://arxiv.org/abs/2511.15146v2" target="_blank" rel="noopener noreferrer">Beyond Uncertainty Sets: Leveraging Optimal Transport to Extend Conformal Predictive Distributions to Multivariate Settings<span class="sr"> (opens in a new tab)</span></a></h4><p class="source">Eugene Ndiaye (2025 preprint, September 2026 v2)</p></div></div></section></details></div>
   </article>
 </main>
-<footer class="shell folio"><span>Yunjie Fan &amp; Yijie Pan · GW Seminar</span><a href="#overview">Overview <span data-icon="up"></span></a></footer>
+<footer class="shell folio"><span>Yunjie&nbsp;Fan, Yijie&nbsp;Pan, &amp;&nbsp;Pengtao&nbsp;Li ·&nbsp;GW&nbsp;Seminar</span><a href="#overview">Overview <span data-icon="up"></span></a></footer>
 </div>
 <script>(()=>{
 "use strict";
@@ -583,13 +674,48 @@ function palette(name){
 }
 $('.appearance button').onclick=()=>palette(root.dataset.theme==='night'?'paper':'night');
 
+const topics=all('.topic');
+const sectionLinks=new Map();
+const subjectIndex=$('.guide-index');
+function shortcut(parent,href,label){
+  const a=document.createElement('a');
+  a.href='#'+href;
+  a.textContent=label;
+  parent.append(a);
+  return a;
+}
+for(const topic of topics){
+  const subject=topic.querySelector('.subject').textContent;
+  sectionLinks.set(topic,shortcut(subjectIndex,topic.id,topic.dataset.short||subject));
+  const links=document.createElement('div');
+  links.className='section-index';
+  links.setAttribute('role','group');
+  links.setAttribute('aria-label',subject+' sections');
+  const sections=topic.querySelectorAll('section');
+  if(sections.length>1)topic.querySelector('summary').after(links);
+  for(const section of sections){
+    const heading=section.querySelector('h3');
+    heading.tabIndex=-1;
+    if(sections.length>1){
+      const link=shortcut(links,section.id,section.dataset.short||heading.textContent);
+      sectionLinks.set(section,link);
+    }
+    const label=document.createElement('div');
+    label.className='section-label';
+    heading.before(label);
+    label.append(heading);
+    shortcut(label,'bibliography','↑ Guides');
+  }
+}
+subjectIndex.hidden=false;
+
 const search=$('input[type=search]');
 $('.search-box').hidden=false;
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-–—]/g,' ');
 function filter(){
   const term=fold(search.value.trim());
   let matches=0;
-  for(const topic of all('.topic')){
+  for(const topic of topics){
     let count=0;
     const title=topic.querySelector('summary .subject').textContent;
     for(const section of topic.querySelectorAll('section')){
@@ -600,13 +726,17 @@ function filter(){
         if(!citation.hidden)groupCount++;
       }
       section.hidden=!groupCount;
+      const link=sectionLinks.get(section);
+      if(link)link.hidden=section.hidden;
       count+=groupCount;
     }
     topic.hidden=!count;
+    sectionLinks.get(topic).hidden=topic.hidden;
     topic.open=!!term&&!!count;
     topic.querySelector('.count').textContent=count+(count===1?' entry':' entries');
     matches+=count;
   }
+  subjectIndex.hidden=!matches;
   $('.result-count').textContent=!term?'':matches?matches+(matches===1?' matching entry':' matching entries'):'No matching entries. Try a shorter search.';
 }
 search.addEventListener('input',filter);
@@ -616,8 +746,11 @@ function navigate(initial=false){
   const hash=location.hash.slice(1);
   if(hash==='content'&&!initial){$('#content').focus();return}
   const week=/^week-([1-9]|1[0-6])$/.test(hash)?Number(hash.slice(5)):0;
-  const page=week?'schedule':hash==='bridges'?'bibliography':pages.some(a=>a.id===hash)?hash:'overview';
+  const guide=document.getElementById(hash);
+  const topic=guide?.matches('.topic, .topic section')?guide.closest('.topic'):null;
+  const page=week?'schedule':topic?'bibliography':pages.some(a=>a.id===hash)?hash:'overview';
   const current=document.getElementById(page);
+  const fromSchedule=!$('#schedule').hidden;
   pages.forEach(a=>a.hidden=a!==current);
   for(const a of all('nav a')){
     if(a.hash==='#'+page)a.setAttribute('aria-current','page');
@@ -631,15 +764,17 @@ function navigate(initial=false){
     target=(week-1)%4===0?row.closest('.block'):row;
     focus=row.querySelector('summary');
   }
-  if(hash==='bridges'){
-    search.value='';
-    filter();
-    target=$('#bridges');
-    target.open=true;
-    focus=target.querySelector('summary');
+  if(topic){
+    if(guide.hidden||topic.hidden||(hash==='bridges'&&fromSchedule)){
+      search.value='';
+      filter();
+    }
+    topic.open=true;
+    target=guide;
+    focus=guide.querySelector(guide===topic?'summary':'h3');
   }
   document.title=page==='overview'?homeTitle:current.querySelector('h1').textContent+' · '+homeTitle;
-  if(!initial||week||hash==='bridges'){
+  if(!initial||week||topic){
     focus.focus({preventScroll:true});
     if(target===current)window.scrollTo(0,0);
     else target.scrollIntoView({block:'start'});
